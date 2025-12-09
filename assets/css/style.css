@@ -1,0 +1,140 @@
+/* Chat Icon */
+#chatIcon {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #1c3866;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 999;
+}
+
+/* Chat Box Wrapper */
+.chatBoxWrapper {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    display: none;
+    z-index: 998;
+    animation-duration: 0.3s;
+    animation-fill-mode: both;
+}
+
+/* Animation Classes */
+.chatBoxWrapper.show {
+    display: block;
+    animation-name: fadeInUp;
+}
+
+.chatBoxWrapper.hide {
+    animation-name: fadeOutDown;
+}
+
+/* Chat Box Design */
+#chatBox {
+    width: 320px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.chat-header {
+    background-color: #f8f9fa;
+    padding: 10px 15px;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.chat-body {
+    padding: 15px;
+}
+
+textarea.form-control {
+    resize: none;
+}
+
+.chat-body textarea:focus {
+    box-shadow: 0 0 0 .2rem rgba(28,56,102,76) !important;
+}
+
+#sendBtn {
+    background-color: #1c3866;
+    color: #fff;
+    font-size: 14px;
+}
+
+.chat-body textarea {
+    background-color: transparent;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOutDown {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #28a745;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 10000;
+    opacity: 0;
+    transform: translateX(400px);
+    transition: all 0.3s ease-in-out;
+    min-width: 300px;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast i {
+    font-size: 20px;
+}
+
+.toast span {
+    font-size: 14px;
+    font-weight: 500;
+}
